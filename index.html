@@ -2,7 +2,7 @@
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>映緹影像 · 拍攝預約</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
@@ -18,24 +18,26 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cr);min-height:100vh
 .hero{text-align:center;padding:52px 24px 36px;}
 .hero-title{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:400;color:var(--g3);letter-spacing:.08em;margin-bottom:10px;}
 .hero-sub{font-size:13px;color:#777;letter-spacing:.04em;line-height:1.8}
-.container{max-width:640px;margin:0 auto;padding:0 20px 60px;}
+.container{max-width:640px;margin:0 auto;padding:0 20px 120px;}
+#slotCard,#formCard{scroll-margin-bottom:100px}
 .card{background:white;border-radius:14px;border:1.5px solid #c5d8d3;margin-bottom:16px;overflow:hidden;}
 .card-head{background:var(--g);padding:12px 20px;display:flex;align-items:center;gap:10px;}
 .step-circle{width:24px;height:24px;border-radius:50%;background:var(--o);color:white;font-size:12px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
 .card-head-title{font-size:13px;font-weight:500;color:var(--cr);letter-spacing:.04em}
 .card-body{padding:20px}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
-.cal-nav button{background:var(--g);color:var(--cr);border:none;border-radius:6px;width:30px;height:30px;cursor:pointer;font-size:18px;line-height:1;}
+.cal-nav button{background:var(--g);color:var(--cr);border:none;border-radius:8px;width:40px;height:40px;cursor:pointer;font-size:20px;line-height:1;}
 .cal-nav button:hover{background:var(--g2)}
-.month-lbl{font-family:'Noto Serif TC',serif;font-size:15px;font-weight:400;color:var(--g3)}
+.month-sel{border:1.5px solid #c5d8d3;border-radius:8px;padding:9px 12px;font-size:16px;font-family:'Noto Serif TC',serif;color:var(--g3);background:white;text-align:center;text-align-last:center;outline:none;max-width:60%;}
 .weekrow{display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:4px}
 .wdlbl{font-size:11px;text-align:center;color:var(--g);padding:4px 0;font-weight:500}
 .daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
-.dc{border-radius:7px;height:38px;display:flex;align-items:center;justify-content:center;font-size:13px;color:#aaa;cursor:default;border:1.5px solid transparent;background:#f7f7f7;transition:all .15s;}
+.dc{border-radius:8px;height:50px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1.2;color:#aaa;cursor:default;border:1.5px solid transparent;background:#f7f7f7;transition:all .15s;}
 .dc.avail{cursor:pointer;color:var(--g3);background:#eaf3f0;border-color:#b8d8d2}
 .dc.avail:hover{background:var(--g);color:var(--cr);border-color:var(--g)}
 .dc.selected{background:var(--g);color:var(--cr);border-color:var(--g);font-weight:500}
 .dc.past{color:#ccc;background:#f5f5f5}
+.dc.holiday{color:#c0392b;background:#fdeaea;border-color:#e8a8a8;flex-direction:column;line-height:1.2;font-weight:500}
 .dc.empty{background:transparent;border-color:transparent}
 .dc.today-mark{border-color:var(--o)}
 .notice{background:#fff8f4;border:1.5px solid #e0a080;border-radius:8px;padding:10px 14px;margin-bottom:14px;font-size:12px;color:#7a3b1e;line-height:1.7;}
@@ -52,8 +54,38 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cr);min-height:100vh
 .region-btn.sel{background:var(--g);border-color:var(--g);color:white}
 .fg{display:flex;flex-direction:column;gap:5px}
 .fg label{font-size:12px;font-weight:500;color:var(--g);letter-spacing:.03em}
-.fg input{border:1.5px solid #c5d8d3;border-radius:8px;padding:9px 12px;font-size:13px;background:white;font-family:inherit;color:#333;outline:none;transition:border-color .15s;}
-.fg input:focus{border-color:var(--g)}
+.fg input{border:1.5px solid #c5d8d3;border-radius:8px;padding:11px 12px;font-size:16px;background:white;font-family:inherit;color:#333;outline:none;transition:border-color .15s;}
+.fg input:focus,.fg select:focus{border-color:var(--g)}
+.fg select{border:1.5px solid #c5d8d3;border-radius:8px;padding:11px 36px 11px 12px;font-size:16px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%232D4F45' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center;font-family:inherit;color:#333;outline:none;appearance:none;-webkit-appearance:none;width:100%;}
+.fg select:disabled{background-color:#f3f3f3;color:#aaa}
+.sel-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.time-result{display:none;margin-top:14px;background:#eaf3f0;border:1.5px solid var(--g);border-radius:9px;padding:11px 14px;font-size:14px;color:var(--g3);line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:12px;color:#666}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.lg{width:14px;height:14px;border-radius:4px;border:1.5px solid transparent;display:inline-block}
+.lg.avail{background:#eaf3f0;border-color:#b8d8d2}
+.lg.gray{background:#f0f0f0;border-color:#ddd}
+.lg.red{background:#fdeaea;border-color:#e8a8a8}
+.legend-note{margin-top:8px;font-size:12px;color:#7a3b1e}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:white;border-top:1.5px solid #c5d8d3;box-shadow:0 -4px 16px rgba(0,0,0,.08);padding:10px 16px calc(10px + env(safe-area-inset-bottom));}
+.bar-inner{max-width:640px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.bar-info{flex:1;font-size:13px;line-height:1.5;color:var(--g3)}
+.bar-info b{font-weight:500;font-size:14px}
+.bar-btn{background:var(--o);color:white;border:none;border-radius:10px;padding:13px 22px;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer;white-space:nowrap;}
+.bar-btn:disabled{background:#ccc;cursor:not-allowed}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.modal{background:white;border-radius:14px;max-width:420px;width:100%;padding:24px 22px;max-height:90vh;overflow:auto}
+.modal h3{font-family:'Noto Serif TC',serif;font-size:18px;font-weight:500;color:var(--g3);margin-bottom:14px}
+.modal-sum{background:#eaf3f0;border-radius:9px;padding:12px 14px;line-height:1.9;font-size:14px;color:var(--g3)}
+.modal-note{margin-top:12px;font-size:12px;color:#7a3b1e;line-height:1.7}
+.modal-actions{display:flex;gap:10px;margin-top:18px}
+.modal-actions button{flex:1;padding:14px;border-radius:10px;font-size:15px;font-family:inherit;cursor:pointer;border:none}
+.m-cancel{background:#eee;color:#555}
+.m-ok{background:var(--o);color:white;font-weight:500}
+.m-ok:disabled{background:#ccc}
+.success-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:20px}
+.line-btn{display:inline-block;background:#06C755;color:white;text-decoration:none;border-radius:8px;padding:12px 28px;font-size:14px;font-weight:500}
+.success-actions .reset-btn{margin-top:0}
 .summary{background:#eaf3f0;border:1.5px solid var(--g);border-radius:9px;padding:12px 16px;margin-top:16px;font-size:13px;color:var(--g3);line-height:1.8;}
 .summary strong{font-weight:500}
 .submit-btn{width:100%;background:var(--o);color:white;border:none;border-radius:10px;padding:14px;font-size:15px;font-weight:500;cursor:pointer;margin-top:20px;font-family:inherit;letter-spacing:.06em;transition:background .15s;}
@@ -123,7 +155,7 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cr);min-height:100vh
       <div class="card-body">
         <div class="cal-nav">
           <button onclick="chgM(-1)">&#8249;</button>
-          <div class="month-lbl" id="mLbl"></div>
+          <select class="month-sel" id="monthSel" onchange="jumpMonth(this.value)" aria-label="選擇月份"></select>
           <button onclick="chgM(1)">&#8250;</button>
         </div>
         <div class="weekrow">
@@ -131,6 +163,12 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cr);min-height:100vh
           <div class="wdlbl">三</div><div class="wdlbl">四</div><div class="wdlbl">五</div><div class="wdlbl">六</div>
         </div>
         <div class="daygrid" id="daygrid"></div>
+        <div class="legend">
+          <span><i class="lg avail"></i>可預約</span>
+          <span><i class="lg gray"></i>已預約／公休</span>
+          <span><i class="lg red"></i>農曆過年</span>
+        </div>
+        <div class="legend-note">需提前 2 天預約（今天、明天無法預約）</div>
       </div>
     </div>
 
@@ -138,8 +176,12 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cr);min-height:100vh
       <div class="card-head"><div class="step-circle">3</div><div class="card-head-title">選擇拍攝時段</div></div>
       <div class="card-body">
         <div class="notice">請仔細確認欲預約的時段，時段一經送出即完成預約，請勿隨意更動，確認無誤後再進行預約。</div>
-        <div class="hint">可選擇連續時段，最多 4 個時段（共 8 小時）</div>
-        <div class="slots-grid" id="slotsgrid"></div>
+        <div class="hint">選擇開始時間與拍攝時數，單次最長 8 小時</div>
+        <div class="sel-grid">
+          <div class="fg"><label>開始時間 *</label><select id="startSel" onchange="onStartChange()"></select></div>
+          <div class="fg"><label>拍攝時數 *</label><select id="durSel" onchange="onDurChange()" disabled></select></div>
+        </div>
+        <div class="time-result" id="timeResult"></div>
       </div>
     </div>
 
@@ -151,7 +193,6 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cr);min-height:100vh
           <div class="fg"><label>聯絡電話 *</label><input type="tel" id="fPhone" placeholder="0912-345-678"></div>
         </div>
         <div class="summary" id="summaryBox" style="display:none"></div>
-        <button class="submit-btn" id="submitBtn" onclick="doSubmit()">確認送出預約</button>
       </div>
     </div>
 
@@ -163,7 +204,29 @@ body{font-family:'Noto Sans TC',sans-serif;background:var(--cr);min-height:100vh
     </div>
     <div class="success-title">預約已送出！</div>
     <div class="success-msg" id="successMsg"></div>
-    <button class="reset-btn" onclick="resetForm()">再預約一次</button>
+    <div class="success-actions">
+      <a class="line-btn" href="https://line.me/R/ti/p/@031pmqci" target="_blank" rel="noopener">加入 LINE 官方帳號</a>
+      <button class="reset-btn" onclick="resetForm()">再預約一次</button>
+    </div>
+  </div>
+</div>
+
+<div class="bar" id="bar" style="display:none">
+  <div class="bar-inner">
+    <div class="bar-info" id="barInfo"></div>
+    <button class="bar-btn" id="barBtn" onclick="barAction()">確認預約</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="confirmModal">
+  <div class="modal">
+    <h3>請再次確認預約資料</h3>
+    <div class="modal-sum" id="confirmSum"></div>
+    <div class="modal-note">送出後即完成預約，無法自行更改，請確認日期與時段無誤。</div>
+    <div class="modal-actions">
+      <button class="m-cancel" onclick="closeConfirm()">返回修改</button>
+      <button class="m-ok" id="confirmBtn" onclick="doSubmit()">確認送出</button>
+    </div>
   </div>
 </div>
 
@@ -181,6 +244,10 @@ const CLOSED_DATES=[
   '2026-09-25','2026-09-26','2026-09-27',
   '2027-01-09','2027-01-10','2027-01-11','2027-01-12','2027-01-13','2027-01-14','2027-01-15','2027-01-16'
 ];
+// 農曆過年休假清單（日曆上以紅色顯示「農曆過年」）：格式 'yyyy-MM-dd'
+const NEWYEAR_DATES=[
+  '2027-02-03','2027-02-04','2027-02-05','2027-02-06','2027-02-07','2027-02-08','2027-02-09','2027-02-10'
+];
 // 整天已被預約的日期清單（日曆上顯示「已預約」）：格式 'yyyy-MM-dd'
 const FULL_BOOKED_DATES=[
   '2026-10-03','2026-10-04',
@@ -190,11 +257,16 @@ const FULL_BOOKED_DATES=[
   '2026-11-06','2026-11-07','2026-11-08',
   '2026-11-14','2026-11-15',
   '2026-12-05','2026-12-06','2026-12-07','2026-12-08','2026-12-09',
-  '2026-12-19'
+  '2026-12-19',
+  '2027-01-28','2027-01-29'
 ];
 const BOOKED={};
-let cy=new Date().getFullYear(),cm=new Date().getMonth();
+const now0=new Date();
+let cy=now0.getFullYear(),cm=now0.getMonth();
 let selDate=null,selSlots=[],selRegion=null;
+const WD=['日','一','二','三','四','五','六'];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
 
 function pickRegion(region){
   selRegion=region;
@@ -202,22 +274,24 @@ function pickRegion(region){
     b.classList.toggle('sel', b.dataset.region===region);
   });
   if(region==='其他縣市/國家'){
-    document.getElementById('calCard').style.display='none';
-    document.getElementById('slotCard').style.display='none';
-    document.getElementById('formCard').style.display='none';
-    document.getElementById('remoteNoticeCard').style.display='block';
-    document.getElementById('remoteNoticeCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+    selDate=null;selSlots=[];
+    $('calCard').style.display='none';
+    $('slotCard').style.display='none';
+    $('formCard').style.display='none';
+    $('remoteNoticeCard').style.display='block';
+    $('remoteNoticeCard').scrollIntoView({behavior:'smooth',block:'nearest'});
   } else {
-    document.getElementById('remoteNoticeCard').style.display='none';
-    document.getElementById('calCard').style.display='block';
-    document.getElementById('calCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+    $('remoteNoticeCard').style.display='none';
+    $('calCard').style.display='block';
+    $('calCard').scrollIntoView({behavior:'smooth',block:'nearest'});
   }
+  updateBar();
 }
 
 function loadBooked(){
-  const url=document.getElementById('sheetUrl').value.trim();
+  const url=$('sheetUrl').value.trim();
   if(!url)return;
-  const old=document.getElementById('_jsonp');
+  const old=$('_jsonp');
   if(old)old.remove();
   window.__bc=function(list){
     Object.keys(BOOKED).forEach(k=>delete BOOKED[k]);
@@ -230,21 +304,37 @@ function loadBooked(){
   document.body.appendChild(s);
 }
 
+function buildMonthSel(){
+  const sel=$('monthSel');sel.innerHTML='';
+  const n=new Date();
+  for(let k=0;k<=12;k++){
+    const d=new Date(n.getFullYear(),n.getMonth()+k,1);
+    const o=document.createElement('option');
+    o.value=d.getFullYear()+'-'+d.getMonth();
+    o.textContent=d.getFullYear()+' 年 '+(d.getMonth()+1)+' 月';
+    sel.appendChild(o);
+  }
+}
+function jumpMonth(v){
+  const [y,m]=v.split('-').map(Number);
+  cy=y;cm=m;renderCal();
+}
 function chgM(d){
-  cm+=d;
-  if(cm>11){cm=0;cy++}
-  if(cm<0){cm=11;cy--}
+  const n=new Date();
+  const base=n.getFullYear()*12+n.getMonth();
+  const idx=cy*12+cm+d;
+  if(idx<base||idx>base+12)return;
+  cy=Math.floor(idx/12);cm=idx%12;
   renderCal();
 }
 
 function renderCal(){
-  const mn=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
-  document.getElementById('mLbl').textContent=cy+' / '+mn[cm];
-  const grid=document.getElementById('daygrid');grid.innerHTML='';
+  $('monthSel').value=cy+'-'+cm;
+  const grid=$('daygrid');grid.innerHTML='';
   const first=new Date(cy,cm,1).getDay();
   const days=new Date(cy,cm+1,0).getDate();
   const today=new Date();today.setHours(0,0,0,0);
-  const cutoff=new Date(today);cutoff.setDate(cutoff.getDate()+1); // 今天+明天都關閉，明天是最早可預約的截止點
+  const cutoff=new Date(today);cutoff.setDate(cutoff.getDate()+1); // 今天+明天都關閉
   for(let i=0;i<first;i++){const e=document.createElement('div');e.className='dc empty';grid.appendChild(e);}
   for(let d=1;d<=days;d++){
     const dt=new Date(cy,cm,d);
@@ -252,19 +342,21 @@ function renderCal(){
     const el=document.createElement('div');
     const isClosed=CLOSED_DATES.includes(dStr);
     const isFullBooked=FULL_BOOKED_DATES.includes(dStr);
+    const isNewYear=NEWYEAR_DATES.includes(dStr);
     const isTooSoon=dt<=cutoff;
-    if(isTooSoon || isClosed || isFullBooked){
-      el.className='dc past';
+    if(isTooSoon || isClosed || isFullBooked || isNewYear){
+      el.className=(isNewYear && dt>cutoff)?'dc holiday':'dc past';
       el.textContent=d;
-      if((isClosed || isFullBooked) && dt>cutoff){
-        const label=isFullBooked?'已預約':'公休';
+      if((isClosed || isFullBooked || isNewYear) && dt>cutoff){
+        const label=isNewYear?'農曆過年':(isFullBooked?'已預約':'公休');
         el.title=label;
         const tag=document.createElement('div');
-        tag.style.fontSize='10px';tag.style.opacity='0.7';
+        tag.style.fontSize='9px';tag.style.whiteSpace='nowrap';
+        if(!isNewYear)tag.style.opacity='0.7';
         tag.textContent=label;
         el.appendChild(tag);
       } else if(isTooSoon && dt>=today){
-        el.title='已截止預約（需提前一天以上）';
+        el.title='已截止預約（需提前2天預約）';
       }
     }
     else{
@@ -281,78 +373,174 @@ function renderCal(){
 function pickDate(ds){
   selDate=ds;selSlots=[];
   renderCal();
+  $('slotCard').style.display='block';
+  $('formCard').style.display='none';
   renderSlots();
-  document.getElementById('slotCard').style.display='block';
-  document.getElementById('formCard').style.display='none';
-  document.getElementById('summaryBox').style.display='none';
-  document.getElementById('slotCard').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('slotCard').scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 
+// ---- 時間選單 ----
+function maxLen(i){
+  let n=0;
+  while(n<4 && i+n<SLOTS.length && !BOOKED[selDate+'|'+SLOTS[i+n]])n++;
+  return n;
+}
+function range(i,n){const a=[];for(let k=0;k<n;k++)a.push(i+k);return a;}
+function fillDur(i,pick){
+  const ds=$('durSel');ds.innerHTML='';
+  if(i===null){
+    ds.innerHTML='<option value="">請先選開始時間</option>';
+    ds.disabled=true;return;
+  }
+  const m=maxLen(i);
+  for(let n=1;n<=m;n++){
+    const o=document.createElement('option');
+    o.value=n;o.textContent=(n*2)+' 小時';
+    ds.appendChild(o);
+  }
+  ds.disabled=false;
+  ds.value=pick||1;
+}
 function renderSlots(){
-  const sg=document.getElementById('slotsgrid');sg.innerHTML='';
+  if(!selDate)return;
+  const ss=$('startSel');
+  const prevStart=selSlots.length?selSlots[0]:null;
+  const prevLen=selSlots.length;
+  ss.innerHTML='<option value="">請選擇開始時間</option>';
   SLOTS.forEach((s,i)=>{
-    const k=selDate+'|'+s;
-    const isBooked=BOOKED[k];
-    const isSel=selSlots.includes(i);
-    const btn=document.createElement('button');
-    btn.className='slot-btn'+(isBooked?' booked':isSel?' sel':'');
-    btn.textContent=isBooked?s+'（已預約）':s;
-    if(!isBooked)btn.onclick=()=>toggleSlot(i);
-    else btn.disabled=true;
-    sg.appendChild(btn);
+    const booked=!!BOOKED[selDate+'|'+s];
+    const o=document.createElement('option');
+    o.value=i;
+    o.textContent=s.split(' – ')[0]+(booked?'（已預約）':'');
+    o.disabled=booked;
+    ss.appendChild(o);
+  });
+  if(prevStart!==null && maxLen(prevStart)>=prevLen){
+    ss.value=prevStart;
+    fillDur(prevStart,prevLen);
+    selSlots=range(prevStart,prevLen);
+  } else {
+    selSlots=[];
+    fillDur(null,0);
+  }
+  updateAll();
+}
+function onStartChange(){
+  const v=$('startSel').value;
+  if(v===''){selSlots=[];fillDur(null,0);}
+  else{const i=+v;fillDur(i,1);selSlots=range(i,1);}
+  updateAll(true);
+}
+function onDurChange(){
+  const i=+$('startSel').value;
+  const n=+$('durSel').value;
+  selSlots=range(i,n);
+  updateAll();
+}
+
+function dateText(){
+  const [y,m,d]=selDate.split('-');
+  return y+' 年 '+parseInt(m)+' 月 '+parseInt(d)+' 日（週'+WD[new Date(+y,m-1,+d).getDay()]+'）';
+}
+function shortDate(){
+  const [y,m,d]=selDate.split('-');
+  return parseInt(m)+'/'+parseInt(d)+'（週'+WD[new Date(+y,m-1,+d).getDay()]+'）';
+}
+function timeText(){
+  const first=SLOTS[selSlots[0]].split(' – ')[0];
+  const last=SLOTS[selSlots[selSlots.length-1]].split(' – ')[1];
+  return first+' – '+last+'（共 '+selSlots.length*2+' 小時）';
+}
+
+function updateAll(scrollForm){
+  const fc=$('formCard');
+  const was=fc.style.display==='block';
+  const tr=$('timeResult'),sb=$('summaryBox');
+  if(selDate&&selSlots.length){
+    const t=timeText();
+    tr.innerHTML='拍攝時間：<strong>'+t+'</strong>';tr.style.display='block';
+    sb.style.display='block';
+    sb.innerHTML='<strong>預約摘要</strong><br>日期：'+dateText()+'<br>時段：'+t;
+    fc.style.display='block';
+    if(scrollForm&&!was)fc.scrollIntoView({behavior:'smooth',block:'nearest'});
+  } else {
+    tr.style.display='none';sb.style.display='none';fc.style.display='none';
+  }
+  updateBar();
+}
+
+// ---- 底部預約摘要列 ----
+function updateBar(){
+  const bar=$('bar'),info=$('barInfo'),btn=$('barBtn');
+  if(!selDate||!selRegion||selRegion==='其他縣市/國家'){bar.style.display='none';return;}
+  bar.style.display='block';
+  if(!selSlots.length){
+    info.innerHTML='<b>'+shortDate()+'</b><br>請選擇拍攝時間';
+    btn.disabled=true;btn.textContent='確認預約';
+    return;
+  }
+  const filled=$('fName').value.trim()&&$('fPhone').value.trim();
+  info.innerHTML='<b>'+shortDate()+'</b><br>'+timeText();
+  btn.disabled=false;
+  btn.textContent=filled?'確認預約':'填寫資料';
+}
+function barAction(){
+  if(!selSlots.length)return;
+  const n=$('fName').value.trim(),p=$('fPhone').value.trim();
+  if(!n||!p){
+    $('formCard').scrollIntoView({behavior:'smooth',block:'center'});
+    (!n?$('fName'):$('fPhone')).focus({preventScroll:true});
+    return;
+  }
+  openConfirm();
+}
+
+// ---- 送出前確認 ----
+function openConfirm(){
+  const name=$('fName').value.trim(),phone=$('fPhone').value.trim();
+  $('confirmSum').innerHTML='姓名：'+esc(name)+'<br>電話：'+esc(phone)+'<br>地區：'+esc(selRegion)+'<br>日期：'+dateText()+'<br>時段：'+timeText();
+  const b=$('confirmBtn');b.disabled=false;b.textContent='確認送出';
+  $('confirmModal').style.display='flex';
+}
+function closeConfirm(){$('confirmModal').style.display='none';}
+
+async function checkFreshBooked(){
+  return new Promise((resolve)=>{
+    const url=$('sheetUrl').value.trim();
+    const old=$('_jsonpCheck');
+    if(old)old.remove();
+    window.__bcCheck=function(list){resolve(list);};
+    const s=document.createElement('script');
+    s.id='_jsonpCheck';
+    s.src=url+'?callback=__bcCheck&t='+Date.now();
+    document.body.appendChild(s);
+    setTimeout(()=>resolve(null),4000);
   });
 }
 
-function toggleSlot(idx){
-  if(BOOKED[selDate+'|'+SLOTS[idx]])return;
-  if(selSlots.includes(idx)){
-    if(idx===selSlots[0])selSlots.shift();
-    else if(idx===selSlots[selSlots.length-1])selSlots.pop();
-    else selSlots=[idx];
-  } else {
-    if(selSlots.length===0){
-      selSlots=[idx];
-    } else {
-      const min=selSlots[0],max=selSlots[selSlots.length-1];
-      if(idx===min-1)selSlots.unshift(idx);
-      else if(idx===max+1)selSlots.push(idx);
-      else selSlots=[idx];
-      if(selSlots.length>4)selSlots=selSlots.slice(0,4);
-      for(let i=selSlots[0];i<=selSlots[selSlots.length-1];i++){
-        if(BOOKED[selDate+'|'+SLOTS[i]]){selSlots=[idx];break;}
-      }
+async function doSubmit(){
+  const name=$('fName').value.trim();
+  const phone=$('fPhone').value.trim();
+  if(!name||!phone){closeConfirm();alert('請填寫姓名和聯絡電話');return;}
+  if(!selDate||selSlots.length===0){closeConfirm();alert('請選擇日期和時段');return;}
+  const btn=$('confirmBtn');
+  btn.disabled=true;btn.textContent='確認時段中…';
+
+  const fresh=await checkFreshBooked();
+  if(fresh){
+    const conflict=selSlots.some(i=>fresh.includes(selDate+'|'+SLOTS[i]));
+    if(conflict){
+      Object.keys(BOOKED).forEach(k=>delete BOOKED[k]);
+      fresh.forEach(k=>{BOOKED[k]=true;});
+      closeConfirm();
+      renderSlots();
+      alert('抱歉，你選擇的時段剛剛被別人預約走了，請重新選擇時段。');
+      return;
     }
   }
-  renderSlots();
-  if(selSlots.length>0){
-    document.getElementById('formCard').style.display='block';
-    updateSummary();
-    document.getElementById('formCard').scrollIntoView({behavior:'smooth',block:'nearest'});
-  } else {
-    document.getElementById('formCard').style.display='none';
-  }
-}
 
-function updateSummary(){
-  const sb=document.getElementById('summaryBox');
-  if(selDate&&selSlots.length>0){
-    const [y,m,d]=selDate.split('-');
-    const first=SLOTS[selSlots[0]].split(' – ')[0];
-    const last=SLOTS[selSlots[selSlots.length-1]].split(' – ')[1];
-    const hrs=selSlots.length*2;
-    sb.style.display='block';
-    sb.innerHTML='<strong>預約摘要</strong><br>日期：'+y+' 年 '+parseInt(m)+' 月 '+parseInt(d)+' 日<br>時段：'+first+' – '+last+'　（共 '+hrs+' 小時）';
-  }
-}
-
-async function doSubmit(){
-  const name=document.getElementById('fName').value.trim();
-  const phone=document.getElementById('fPhone').value.trim();
-  if(!name||!phone){alert('請填寫姓名和聯絡電話');return;}
-  if(!selDate||selSlots.length===0){alert('請選擇日期和時段');return;}
-  const btn=document.getElementById('submitBtn');
-  btn.disabled=true;btn.textContent='送出中…';
-  const url=document.getElementById('sheetUrl').value.trim();
+  btn.textContent='送出中…';
+  const url=$('sheetUrl').value.trim();
   const first=SLOTS[selSlots[0]].split(' – ')[0];
   const last=SLOTS[selSlots[selSlots.length-1]].split(' – ')[1];
   const slotStr=first+' – '+last+'（共 '+selSlots.length*2+' 小時）';
@@ -362,51 +550,51 @@ async function doSubmit(){
     catch(e){console.warn('送出失敗',e);}
   }
   selSlots.forEach(i=>{BOOKED[selDate+'|'+SLOTS[i]]=true;});
-  const [y,m,d]=selDate.split('-');
-  document.getElementById('bookingFlow').style.display='none';
-  const box=document.getElementById('successBox');box.style.display='block';
-  document.getElementById('successMsg').innerHTML='<strong>'+name+'</strong> 的預約已收到！<br>'+y+' 年 '+parseInt(m)+' 月 '+parseInt(d)+' 日<br>'+slotStr+'<br><br>映緹影像將盡快與你聯繫確認細節<br>期待與你的合作 ✦';
+  const msgDate=dateText();
+  closeConfirm();
+  $('bookingFlow').style.display='none';
+  $('bar').style.display='none';
+  const box=$('successBox');box.style.display='block';
+  $('successMsg').innerHTML='<strong>'+esc(name)+'</strong> 的預約已收到！<br>'+msgDate+'<br>'+slotStr+'<br><br>映緹影像將盡快與你聯繫確認細節<br>期待與你的合作 ✦';
   box.scrollIntoView({behavior:'smooth'});
 }
 
 async function doRemoteSubmit(){
-  const name=document.getElementById('rName').value.trim();
-  const phone=document.getElementById('rPhone').value.trim();
+  const name=$('rName').value.trim();
+  const phone=$('rPhone').value.trim();
   if(!name||!phone){alert('請填寫姓名和聯絡電話');return;}
-  const btn=document.getElementById('remoteSubmitBtn');
+  const btn=$('remoteSubmitBtn');
   btn.disabled=true;btn.textContent='送出中…';
-  const url=document.getElementById('sheetUrl').value.trim();
+  const url=$('sheetUrl').value.trim();
   const payload={name,phone,region:selRegion,date:'',slot:'需另外安排（外縣市/國家）'};
   if(url){
     try{await fetch(url,{method:'POST',mode:'no-cors',body:JSON.stringify(payload)});}
     catch(e){console.warn('送出失敗',e);}
   }
-  document.getElementById('bookingFlow').style.display='none';
-  const box=document.getElementById('successBox');box.style.display='block';
-  document.getElementById('successMsg').innerHTML='<strong>'+name+'</strong> 的諮詢需求已收到！<br><br>映緹影像將盡快與你聯繫，討論拍攝時間與交通安排<br>期待與你的合作 ✦';
+  $('bookingFlow').style.display='none';
+  const box=$('successBox');box.style.display='block';
+  $('successMsg').innerHTML='<strong>'+esc(name)+'</strong> 的諮詢需求已收到！<br><br>映緹影像將盡快與你聯繫，討論拍攝時間與交通安排<br>期待與你的合作 ✦';
   box.scrollIntoView({behavior:'smooth'});
 }
 
 function resetForm(){
   selDate=null;selSlots=[];selRegion=null;
-  document.getElementById('successBox').style.display='none';
-  document.getElementById('bookingFlow').style.display='block';
-  document.getElementById('calCard').style.display='none';
-  document.getElementById('remoteNoticeCard').style.display='none';
-  document.getElementById('slotCard').style.display='none';
-  document.getElementById('formCard').style.display='none';
-  document.getElementById('summaryBox').style.display='none';
+  $('successBox').style.display='none';
+  $('bookingFlow').style.display='block';
+  ['calCard','remoteNoticeCard','slotCard','formCard','summaryBox'].forEach(id=>$(id).style.display='none');
   document.querySelectorAll('.region-btn').forEach(b=>b.classList.remove('sel'));
-  ['fName','fPhone','rName','rPhone'].forEach(id=>document.getElementById(id).value='');
-  const btn=document.getElementById('submitBtn');
-  btn.disabled=false;btn.textContent='確認送出預約';
-  const rbtn=document.getElementById('remoteSubmitBtn');
+  ['fName','fPhone','rName','rPhone'].forEach(id=>$(id).value='');
+  const rbtn=$('remoteSubmitBtn');
   rbtn.disabled=false;rbtn.textContent='送出諮詢需求';
+  const n=new Date();cy=n.getFullYear();cm=n.getMonth();
   renderCal();
+  updateBar();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
+buildMonthSel();
 renderCal();
+['fName','fPhone'].forEach(id=>$(id).addEventListener('input',updateBar));
 window.addEventListener('load',function(){loadBooked();});
 </script>
 </body>
